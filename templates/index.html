@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentiment Analysis Demo</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: #ffffff;
+        width: 100%;
+        max-width: 520px;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      h1 {
+        text-align: center;
+        margin: 0;
+        color: #333;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+        margin: 10px 0 25px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 140px;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        resize: none;
+        outline: none;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        cursor: pointer;
+      }
+
+      .result {
+        margin-top: 25px;
+        padding: 16px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .positive {
+        background: #e6f9f0;
+        color: #0f9d58;
+        border: 1px solid #0f9d58;
+      }
+
+      .negative {
+        background: #fdecea;
+        color: #d93025;
+        border: 1px solid #d93025;
+      }
+
+      footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>📝 Sentiment Analysis</h1>
+      <p class="subtitle">Analyze text reviews using Machine Learning</p>
+
+      <form method="POST">
+        <textarea name="review" placeholder="Type your review here..." required>
+{% if review_text %}{{ review_text }}{% endif %}</textarea
+        >
+
+        <button type="submit">Analyze Sentiment</button>
+      </form>
+
+      {% if sentiment %} {% if "Positive" in sentiment %}
+      <div class="result positive">{{ sentiment }}</div>
+      {% else %}
+      <div class="result negative">{{ sentiment }}</div>
+      {% endif %} {% endif %}
+
+      <footer>Built with Flask & Machine Learning</footer>
+    </div>
+  </body>
+</html>
